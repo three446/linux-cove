@@ -17,6 +17,7 @@
 #include <asm/kvm_aia.h>
 #include <asm/ptrace.h>
 #include <asm/kvm_tlb.h>
+#include <asm/kvm_mmu.h>
 #include <asm/kvm_vmid.h>
 #include <asm/kvm_vcpu_fp.h>
 #include <asm/kvm_vcpu_insn.h>
@@ -88,6 +89,8 @@ struct kvm_arch_memory_slot {
 };
 
 struct kvm_arch {
+	unsigned long vm_type;
+
 	/* G-stage vmid */
 	struct kvm_vmid vmid;
 
@@ -103,6 +106,9 @@ struct kvm_arch {
 
 	/* KVM_CAP_RISCV_MP_STATE_RESET */
 	bool mp_state_reset;
+
+	/* COVE guest/VM context */
+	struct kvm_cove_tvm_context *tvmc;
 };
 
 struct kvm_cpu_trap {
@@ -278,6 +284,8 @@ struct kvm_vcpu_arch {
 		gpa_t shmem;
 		u64 last_steal;
 	} sta;
+
+	struct kvm_cove_tvm_vcpu_context *tc;
 };
 
 /*
